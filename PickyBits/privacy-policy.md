@@ -15,7 +15,7 @@ This policy explains how the PickyBits app handles information. It also explains
 - PickyBits does not require or provide an account. You need a GitHub account only if you choose to file a bug report.
 - PickyBits contains no advertising, analytics SDK, tracking SDK or PluriaLabs-operated telemetry service.
 - Your files, captures, searches and grammars are processed on your device. PluriaLabs does not receive them.
-- PickyBits does not send your files over the internet.
+- PickyBits does not upload your files. If you ask it to show a position from a file on a map, the map for that position is loaded from Apple.
 - A diagnostic log stays on your device unless you choose to copy, save or submit it. Bug reports are public.
 - Every PickyBits feature is free. Supporting development and voting on the roadmap are optional.
 
@@ -34,6 +34,8 @@ When you start a live stream, PickyBits listens for one program on your own Mac,
 - **Recovery data.** While you have unsaved changes, PickyBits keeps the changed bytes and the file's location so they can be recovered after a crash.
 - **Grammars.** Grammars you make or import, and any test files you save with them.
 - **Themes and settings.** Your themes and preferences.
+- **Bookmarks.** The places you mark in files, with their names and comments.
+- **Character tables and rules.** The character table (.tbl) and YARA rule files you add, kept as copies.
 - **Diagnostic log and crash reports.** Described below.
 - **Bug reports.** A list of the reports you filed or follow from PickyBits and what was last seen of each. If you sign in to GitHub, your user name and access token are kept in the Keychain on that device only.
 - **Voting credits.** A list of the credits you bought, received and used, and a copy of the latest roadmap.
@@ -66,6 +68,10 @@ You may subscribe monthly for three voting credits, or buy single credits. Apple
 
 - Your list of credits is kept on your device and, where iCloud voting is available and you are signed in to iCloud, in your private iCloud database, which PluriaLabs cannot read.
 - When you vote, a record is written to a public iCloud (CloudKit) database that PluriaLabs operates. It holds the roadmap item and round, the number of credits used, a random identifier, an identifier CloudKit assigns to you for this app, and the time. It holds no name, email address or file. Others may be able to see vote records.
+
+## Maps
+
+The Preview tab can read a latitude and longitude from a file and show the place on a map. Nothing is sent until you select Show Map. PickyBits then loads the map from Apple Maps, so Apple receives the area shown, which tells it roughly where the position is, along with ordinary information such as your IP address. A new position is not sent until you select Show Map again. Apple handles this under [Apple's Privacy Policy](https://www.apple.com/legal/privacy/).
 
 ## Other network connections
 
